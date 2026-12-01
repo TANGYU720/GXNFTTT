@@ -3,199 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0A1628">
 <title>封口焊接机 · NF-FK-0003 · 设备档案</title>
 <meta name="description" content="封口焊接机 操作指南、参数、维护保养与故障排查。">
+<link rel="manifest" href="https://tangyu720.github.io/zlzdh/manifest.json">
+<link rel="icon" href="https://tangyu720.github.io/zlzdh/icon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 :root{
-  --ink:#0B1220;--ink2:#334155;--muted:#64748B;--line:#E7EBF1;
-  --bg:#EEF1F6;--card:#fff;--brand:#1A56DB;--brand-soft:#EAF0FE;
-  --ok:#047857;--ok-soft:#ECFDF5;--warn:#B45309;--warn-soft:#FFFBEB;
-  --r:16px;
+  --ink:#0B1220; --ink2:#41506B; --muted:#7A879C; --line:#E6EAF1; --line2:#F1F4F9;
+  --bg:#F4F6FA; --card:#fff; --brand:#1657E8; --brand-soft:#EDF3FF; --brand-line:#D8E4FC;
+  --amber:#C2410C; --amber-bg:#FFF8EC; --amber-line:#FBD9A5;
+  --ok:#0E9F6E; --ok-bg:#ECFDF5;
+  --r:18px; --sh:0 1px 2px rgba(11,18,32,.04);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  font-size:15px;line-height:1.65;letter-spacing:.01em}
-.wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:40px;
-  box-shadow:0 0 0 1px rgba(15,23,42,.04),0 24px 60px rgba(15,23,42,.10)}
-/* ---------- hero ---------- */
-.hero{background:linear-gradient(158deg,#0B1220 0%,#152A4A 62%,#1B3A66 100%);color:#fff;
-  padding:18px 20px 60px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-70px;top:-60px;width:200px;height:200px;border-radius:50%;
-  background:radial-gradient(circle,rgba(90,160,255,.28),rgba(90,160,255,0) 68%)}
-.brandrow{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;
-  color:rgba(255,255,255,.62);letter-spacing:.06em}
-.brandrow .b{display:flex;align-items:center;gap:7px}
-.dot{width:6px;height:6px;border-radius:2px;background:#5DA2FF;display:inline-block}
-.pill{font-size:11.5px;padding:3px 9px;border-radius:99px;font-weight:600;letter-spacing:.02em}
-.pill.ok{background:rgba(16,185,129,.16);color:#6EE7B7;border:1px solid rgba(16,185,129,.32)}
-.pill.warn{background:rgba(245,158,11,.16);color:#FCD34D;border:1px solid rgba(245,158,11,.32)}
-h1{margin:22px 0 2px;font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
-.sub{font-size:13.5px;color:rgba(255,255,255,.66);margin:0}
-.serial{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.55);
-  font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
-/* ---------- quick actions ---------- */
-.quick{margin:-42px 16px 0;background:var(--card);border-radius:20px;padding:14px;
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;
-  box-shadow:0 10px 30px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.05);position:relative;z-index:2}
-.q{display:flex;align-items:center;gap:9px;padding:11px 10px;border-radius:12px;
-  background:#F7F9FC;border:1px solid #EDF1F7;color:var(--ink);text-decoration:none;
-  font-size:13.5px;font-weight:600;min-height:52px;transition:transform .12s,background .12s}
-.q:active{transform:scale(.975);background:var(--brand-soft)}
-.q svg{width:18px;height:18px;flex:0 0 18px;stroke:var(--brand);fill:none;stroke-width:1.9;
-  stroke-linecap:round;stroke-linejoin:round}
-.q.call svg{stroke:#C2410C}
-/* ---------- info strip ---------- */
-.strip{margin:12px 16px 0;background:var(--ok-soft);border:1px solid #D1FAE5;border-radius:12px;
-  padding:10px 13px;font-size:12.5px;line-height:1.6;color:#065F46}
-.strip b{font-weight:700;color:inherit}
-.strip.warn{background:var(--warn-soft);border-color:#FDE68A;color:#92400E}
-.strip b{font-weight:700}
-/* ---------- sections ---------- */
-section{margin:22px 16px 0}
-h2{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin:0 0 9px 2px;text-transform:uppercase}
-.card{background:var(--card);border-radius:var(--r);padding:16px 16px;border:1px solid #EDF1F7;
-  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  font-size:15px;line-height:1.62;letter-spacing:.005em}
+.wrap{max-width:500px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:112px;
+  box-shadow:0 0 0 1px rgba(11,18,32,.04),0 30px 70px rgba(11,18,32,.08)}
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;color:#fff;padding:16px 20px 78px;
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(47,110,255,.45) 0%, rgba(47,110,255,0) 55%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 26px),
+    linear-gradient(160deg,#0A1628 0%,#0F2444 58%,#14305C 100%)}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+.top .b{display:flex;align-items:center;gap:7px}
+.dot{width:5px;height:5px;border-radius:50%;background:#63A4FF;box-shadow:0 0 8px #63A4FF}
+.pill{font-size:11px;padding:3.5px 10px;border-radius:99px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pill.ok{background:rgba(16,185,129,.14);color:#6EE7B7;border:1px solid rgba(16,185,129,.3)}
+.pill.warn{background:rgba(251,146,60,.14);color:#FDBA74;border:1px solid rgba(251,146,60,.3)}
+.badge{display:inline-flex;align-items:center;gap:5px;margin-top:22px;font-size:11.5px;font-weight:700;
+  letter-spacing:.08em;color:#9EC0FF;border:1px solid rgba(158,192,255,.28);background:rgba(158,192,255,.08);
+  padding:3px 9px;border-radius:6px}
+h1{margin:10px 0 4px;font-size:33px;line-height:1.1;letter-spacing:-.025em;font-weight:800}
+.sub{margin:0;font-size:13px;color:rgba(255,255,255,.62)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;color:rgba(255,255,255,.55)}
+.facts b{color:rgba(255,255,255,.88);font-weight:600}
+/* process strip */
+.proc{margin:22px -20px 0;padding:0 20px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
+.proc::-webkit-scrollbar{display:none}
+.proc a{flex:0 0 auto;text-decoration:none;font-size:11.5px;padding:6px 11px;border-radius:8px;
+  color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);white-space:nowrap}
+.proc a.cur{color:#0A1628;background:#fff;border-color:#fff;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+/* ============ quick ============ */
+.quick{margin:-36px 14px 0;background:#fff;border-radius:20px;padding:10px;position:relative;z-index:3;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  box-shadow:0 12px 32px rgba(11,18,32,.12),0 1px 2px rgba(11,18,32,.06)}
+.qa{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 4px 9px;border-radius:14px;
+  text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:700;transition:background .15s,transform .1s}
+.qa:active{transform:scale(.95);background:var(--brand-soft)}
+.qa i{width:36px;height:36px;border-radius:12px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center}
+.qa svg{width:19px;height:19px;stroke:var(--brand);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qa.hot i{background:#FFF1E9}
+.qa.hot svg{stroke:#C2410C}
+.qa em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--muted);display:block;margin-top:-4px}
+/* ============ notice ============ */
+.notice{margin:10px 16px 0;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.55;
+  background:var(--ok-bg);border:1px solid #CFF3E2;color:#065F46}
+.notice.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#9A3412}
+.notice b{font-weight:700}
+/* ============ sections ============ */
+section{margin:26px 16px 0;scroll-margin-top:14px}
+.sh{display:flex;align-items:center;gap:9px;margin:0 0 10px 2px}
+.sh span{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:700;color:var(--brand);
+  background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:6px;padding:2px 6px;letter-spacing:.04em}
+.sh h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px 16px;box-shadow:var(--sh)}
 .card p{margin:0 0 12px;color:var(--ink2);font-size:14px}
 .card p:last-child{margin-bottom:0}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chip{font-size:12px;padding:5px 10px;border-radius:8px;background:var(--brand-soft);color:#1E40AF;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.chip{font-size:11.5px;padding:4px 9px;border-radius:7px;background:var(--brand-soft);color:#1D4ED8;font-weight:700}
+.note{font-size:11.5px;color:var(--muted);margin:0 0 8px 2px}
 /* specs */
-.spec{display:grid;grid-template-columns:auto 1fr;gap:0}
-.spec>.k{padding:9px 0;font-size:13.5px;color:var(--muted);border-bottom:1px solid #F1F4F9}
-.spec>.v{padding:9px 0;font-size:13.5px;text-align:right;font-weight:600;border-bottom:1px solid #F1F4F9;
-  font-variant-numeric:tabular-nums}
-.spec>*:nth-last-child(-n+2){border-bottom:0}
-/* steps */
-.guide .g{font-size:13.5px;font-weight:700;color:var(--ink);margin:16px 0 8px;display:flex;gap:8px;align-items:center}
-.guide .g:first-child{margin-top:0}
-.guide .g i{font-style:normal;width:20px;height:20px;border-radius:6px;background:var(--brand);color:#fff;
-  font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 20px}
-ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding:0 0 10px 26px;font-size:13.5px;color:var(--ink2);line-height:1.6}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;
-  background:#EEF2F9;color:#64748B;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
-/* maintenance table */
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--line);letter-spacing:.04em}
-.tbl td{padding:9px 0;border-bottom:1px solid #F4F6FA;vertical-align:top;color:var(--ink2)}
-.tbl td:first-child{font-weight:600;color:var(--ink);padding-right:8px}
-.tbl td:nth-child(2){white-space:nowrap;color:#1E40AF;font-weight:600;padding-right:10px;font-size:12.5px}
-.tbl tr:last-child td{border-bottom:0}
-/* faults */
-details{border-top:1px solid #F1F4F9}
-details:first-of-type{border-top:0}
-summary{list-style:none;cursor:pointer;padding:13px 0;font-size:13.5px;font-weight:600;color:var(--ink);
-  display:flex;align-items:center;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:7px;height:7px;border-right:1.8px solid #94A3B8;border-bottom:1.8px solid #94A3B8;
-  transform:rotate(45deg);transition:transform .18s;flex:0 0 7px;margin-right:2px}
-details[open] summary::after{transform:rotate(-135deg)}
-.dbody{padding:0 0 14px;font-size:13px;color:var(--ink2);line-height:1.7}
-.dbody .lbl{color:var(--muted);font-size:12px;margin-right:4px}
-.dbody .row{margin-bottom:6px}
-.dbody .row:last-child{margin-bottom:0}
-/* parts */
-.part{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F4F6FA;font-size:13px}
-.part:last-child{border-bottom:0}
-.part .n{font-weight:600}
-.part .c{color:var(--muted);font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.spec{display:grid;grid-template-columns:auto 1fr}
+.spec>div{padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px;min-width:0}
+.spec>div:nth-child(odd){color:var(--muted);padding-right:14px;white-space:nowrap}
+.spec>div:nth-child(even){text-align:right;font-weight:650;font-variant-numeric:tabular-nums;
+  word-break:break-word;color:var(--ink)}
+.spec>div:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+/* guide timeline */
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:12px;top:14px;bottom:16px;width:2px;
+  background:linear-gradient(180deg,#C3D4F2,#E9EFF9)}
+.grp{position:relative;padding:0 0 20px 36px}
+.grp:last-child{padding-bottom:0}
+.grp>.n{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:9px;background:#fff;
+  border:2px solid var(--brand);color:var(--brand);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.grp h3{margin:3px 0 9px;font-size:14px;font-weight:800;letter-spacing:-.01em}
+ol.steps{margin:0;padding:0;list-style:none}
+ol.steps li{position:relative;padding:0 0 8px 20px;font-size:13.5px;color:var(--ink2);line-height:1.62}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li::before{content:"";position:absolute;left:3px;top:9px;width:5px;height:5px;border-radius:50%;
+  background:#B9C7DE}
 /* safety */
-.safety{background:#FFFBEB;border-color:#FED7AA}
-.sfl{margin:0;padding-left:17px}
-.sfl li{font-size:13px;color:#7C2D12;line-height:1.65;margin-bottom:7px}
-.sfl li:last-child{margin-bottom:0}
-.sfl li::marker{color:#EA580C;font-weight:700}
+.safety{background:var(--amber-bg);border-color:var(--amber-line)}
+.safety ul{margin:0;padding:0;list-style:none}
+.safety li{position:relative;padding:0 0 9px 22px;font-size:13px;color:#8A3A0E;line-height:1.6}
+.safety li:last-child{padding-bottom:0}
+.safety li::before{content:"!";position:absolute;left:0;top:2px;width:15px;height:15px;border-radius:50%;
+  background:#F97316;color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:10.5px;color:var(--muted);font-weight:700;padding:0 0 9px;
+  border-bottom:1px solid var(--line);letter-spacing:.06em}
+.tbl td{padding:10px 0;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2);line-height:1.5}
+.tbl td:first-child{font-weight:700;color:var(--ink);padding-right:8px}
+.tbl td:nth-child(2){white-space:nowrap;color:#1D4ED8;font-weight:800;padding-right:10px;font-size:12px}
+.tbl tr:last-child td{border-bottom:0;padding-bottom:0}
+/* faults */
+.fx{border-radius:12px;border:1px solid var(--line);margin-bottom:8px;background:#fff;overflow:hidden}
+.fx:last-child{margin-bottom:0}
+.fx-q{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:12px 13px;
+  font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.fx-q .s{width:6px;height:6px;border-radius:50%;background:#F59E0B;flex:0 0 6px}
+.fx-q .c{margin-left:auto;width:8px;height:8px;border-right:1.8px solid #94A3B8;border-bottom:1.8px solid #94A3B8;
+  transform:rotate(45deg);transition:.2s;flex:0 0 8px}
+.fx.on .fx-q .c{transform:rotate(-135deg)}
+.fx-a{display:none;padding:0 13px 13px}
+.fx.on .fx-a{display:block}
+.fx-row{margin-bottom:8px}
+.fx-row b{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.06em;font-weight:700;margin-bottom:2px}
+.fx-row p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
+.fx-call{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:9px;background:#FFF1E9;
+  color:#C2410C;font-size:12.5px;font-weight:800;text-decoration:none}
+/* parts */
+.part{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.part:last-child{border-bottom:0;padding-bottom:0}
+.part .n{font-weight:700;font-size:13.5px}
+.part .c{color:var(--muted);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.part .r{color:#8A97AB;font-size:11.5px;text-align:right}
 /* locked */
 .lock-in{display:flex;gap:8px;margin-top:12px}
-.lock-in input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
-  font-size:15px;letter-spacing:.18em;font-family:ui-monospace,Menlo,Consolas,monospace;background:#F8FAFC;color:var(--ink)}
-.lock-in input:focus{outline:2px solid #BFD3FB;border-color:#93B4F7;background:#fff}
-.lock-in button{border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:13.5px;
-  font-weight:700;padding:0 18px;min-height:44px}
-.lock-in button:active{transform:scale(.97)}
-.err{color:#B91C1C;font-size:12.5px;margin-top:8px;display:none}
-.doclist{display:none;margin-top:4px}
-.doc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #F1F4F9;font-size:13.5px}
-.doc .d1{font-weight:600}
-.doc .d2{color:var(--muted);font-size:12px}
-.doc a{color:var(--brand);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap;
-  border:1px solid #C7D8F8;padding:5px 11px;border-radius:99px;background:#F5F9FF}
+.lock-in input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+  font-size:15px;letter-spacing:.2em;font-family:ui-monospace,Consolas,monospace;background:#F7F9FC;color:var(--ink)}
+.lock-in input:focus{outline:none;border-color:#93B4F7;background:#fff;box-shadow:0 0 0 3px #EAF0FE}
+.lock-in button{border:0;border-radius:11px;background:var(--brand);color:#fff;font-size:13.5px;
+  font-weight:800;padding:0 18px;min-height:44px}
+.err{color:#B91C1C;font-size:12px;margin-top:8px;display:none}
+.doclist{display:none;margin-top:6px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;
+  border-top:1px solid var(--line2);font-size:13.5px}
+.doc .d1{font-weight:700}
+.doc .d2{color:var(--muted);font-size:11.5px}
+.doc a{color:var(--brand);text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap;
+  border:1px solid var(--brand-line);padding:5px 12px;border-radius:99px;background:#F5F9FF}
 /* service */
-.svc{display:flex;gap:10px}
-.svc a{flex:1;text-decoration:none;border-radius:12px;padding:13px 12px;text-align:center;
-  font-size:13.5px;font-weight:700;border:1px solid #EDF1F7;background:#F7F9FC;color:var(--ink)}
-.svc a.primary{background:var(--brand);color:#fff;border-color:var(--brand);
-  box-shadow:0 6px 16px rgba(26,86,219,.24)}
-.svc a:active{transform:scale(.975)}
-.svc small{display:block;font-weight:500;font-size:11px;opacity:.7;margin-top:2px;letter-spacing:.02em}
+.svc{display:flex;gap:9px}
+.svc a{flex:1;text-decoration:none;border-radius:13px;padding:13px 12px;text-align:center;
+  font-size:13.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.svc a.primary{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 8px 20px rgba(22,87,232,.26)}
+.svc small{display:block;font-weight:600;font-size:10.5px;opacity:.72;margin-top:3px;letter-spacing:.02em}
 /* feedback */
-.fb{display:flex;gap:8px;margin-top:12px}
-.fb button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;
-  font-size:13px;color:var(--ink2);font-weight:600}
+.fb{display:flex;gap:7px;margin-top:11px}
+.fb button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;
+  font-size:12.5px;color:var(--ink2);font-weight:700}
 .fb button:active{background:#F1F5F9}
-/* footer */
-footer{margin:24px 16px 0;padding-top:16px;border-top:1px solid #E2E8F0;font-size:11.5px;color:#94A3B8;line-height:1.9}
-footer code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#64748B;background:#E8EDF5;
-  padding:2px 6px;border-radius:5px;font-size:11px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#0B1220;color:#fff;
-  font-size:13px;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s;z-index:9}
+footer{margin:26px 16px 0;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#98A4B8;line-height:1.9}
+footer code{font-family:ui-monospace,Consolas,monospace;color:#5B6A82;background:#EAEFF7;padding:2px 6px;border-radius:5px;font-size:10.5px}
+/* ============ sticky bar ============ */
+.mini{position:fixed;top:0;left:0;right:0;z-index:20;transform:translateY(-110%);transition:transform .28s ease;
+  background:rgba(10,22,40,.94);backdrop-filter:blur(12px);color:#fff}
+.mini.on{transform:translateY(0)}
+.mini-in{max-width:500px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 16px}
+.mini-in .t{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.mini-in .s{font-size:11px;color:rgba(255,255,255,.5)}
+.mini-in a{margin-left:auto;font-size:12px;font-weight:800;color:#fff;text-decoration:none;
+  background:var(--brand);padding:7px 14px;border-radius:99px}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.bar-in{max-width:500px;margin:0 auto;display:flex;gap:9px}
+.bar a,.bar button{flex:1;border:0;border-radius:13px;font-size:14px;font-weight:800;padding:13px;
+  text-align:center;text-decoration:none;font-family:inherit}
+.bar .main{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(22,87,232,.3)}
+.bar .sec{background:#F1F4F9;color:var(--ink);border:1px solid var(--line)}
+.bar .sec.done{background:var(--ok-bg);color:var(--ok);border-color:#CFF3E2}
+/* ============ sheet ============ */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(11,18,32,.45);animation:fade .2s ease}
+.sheet-body{position:absolute;left:0;right:0;bottom:0;max-width:500px;margin:0 auto;background:#fff;
+  border-radius:22px 22px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;
+  animation:up .26s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grip{width:38px;height:4px;border-radius:99px;background:#DDE3EC;margin:2px auto 14px}
+.sheet h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sheet .hint{margin:0 0 14px;font-size:12px;color:var(--muted)}
+.ck{list-style:none;margin:0 0 14px;padding:0}
+.ck li{border-bottom:1px solid var(--line2)}
+.ck label{display:flex;gap:11px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.ck input{appearance:none;width:20px;height:20px;border:2px solid #C9D4E6;border-radius:6px;flex:0 0 20px;
+  margin:1px 0 0;position:relative;transition:.15s}
+.ck input:checked{background:var(--brand);border-color:var(--brand)}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;
+  border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(42deg)}
+.ck .tx{font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.ck .tx b{display:block;color:var(--ink);font-weight:700;font-size:13.5px}
+.submit{width:100%;border:0;border-radius:13px;background:var(--brand);color:#fff;font-size:15px;
+  font-weight:800;padding:14px;font-family:inherit}
+.submit:disabled{background:#C9D4E6}
+.sheet .done{display:none;text-align:center;padding:16px 0 4px;color:var(--ok);font-size:13px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);background:#0B1220;color:#fff;
+  font-size:13px;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media print{.quick,.strip,.toast{display:none}.wrap{box-shadow:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="mini" id="mini"><div class="mini-in">
+  <div><div class="t">封口焊接机</div><div class="s">FK2M6N · 中段</div></div>
+  <a href="tel:0771-XXXXXXX">报修</a>
+</div></div>
 
+<div class="wrap">
   <div class="hero">
-    <div class="brandrow">
-      <span class="b"><span class="dot"></span>广西宁福新能源 · 设备档案</span>
+    <div class="top">
+      <span class="b"><span class="dot"></span>广西宁福新能源</span>
       <span class="pill ok">在保</span>
     </div>
+    <div class="badge">中段</div>
     <h1>封口焊接机</h1>
-    <p class="sub">中段 · 注液孔封口 · 最终密封</p>
-    <div class="serial">S/N NF-FK-0003</div>
+    <p class="sub">注液孔封口 · 最终密封</p>
+    <div class="facts">
+      <span>S/N <b>NF-FK-0003</b></span>
+      <span>位置 <b>中段车间 1 线</b></span>
+      <span>运行 <b>1,050 h</b></span>
+    </div>
+    <div class="proc"><a href="../ZT2K7M/">正极涂布</a><a href="../FT4N8Q/">负极涂布</a><a href="../GY6R3T/">辊压</a><a href="../FQ8V5X/">分切</a><a href="../JR2Z7B/">卷绕</a><a href="../RB4C9D/">揉平包胶</a><a href="../HJ6H2J/">极耳焊</a><a href="../RK8K4L/">入壳焊</a><a href="../HK2S6T/">烘烤</a><a href="../ZY8W4X/">注液</a><a href="../FK2M6N/" class="cur">封口</a><a href="../HL4P8Q/">氦检</a></div>
+    <div style="height:10px"></div>
   </div>
 
   <nav class="quick">
-    <a class="q" href="#guide"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>操作指南</a>
-    <a class="q" href="#faults"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-3.4 3.4a2 2 0 0 1-2.8 0l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M11.3 17.7 6 23"/><path d="M4 4l4 4"/></svg>故障自查</a>
-    <a class="q" href="#maint"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>维护保养</a>
-    <a class="q call" href="tel:0771-XXXXXXX"><svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z"/></svg>一键报修</a>
+    <a class="qa" href="#s3"><i><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></i>操作指南</a>
+    <a class="qa" href="#s6"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v3.5M11 14h.01"/></svg></i>故障自查</a>
+    <button class="qa" id="openCk" type="button" style="border:0;background:none;font-family:inherit;cursor:pointer"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M9 4V2.8h6V4"/><path d="M8.5 12.5l2.2 2.2 4.3-4.6"/></svg></i>点检打卡</button>
+    <a class="qa hot" href="tel:0771-XXXXXXX"><i><svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3z"/></svg></i>一键报修</a>
   </nav>
 
-  <div class="strip ">整机保修至 <b>2027-05-09</b>（还剩 159 天）· 非人为损坏免费维修，报修时提供序列号即可。</div>
+  <div class="notice ">整机保修至 <b>2027-05-09</b>，还剩 159 天 · 非人为损坏免费维修。</div>
 
-  <section>
-    <h2>产品介绍</h2>
+  <section id="s1">
+    <div class="sh"><span>01</span><h2>产品介绍</h2></div>
     <div class="card">
       <p>注液完成后对注液孔进行激光封口焊（或钢珠封口），形成最终密封，直接决定电芯气密性与寿命。</p>
       <div class="chips"><span class="chip">激光封口</span><span class="chip">气密检测</span><span class="chip">焊缝视觉</span><span class="chip">参数存档</span></div>
     </div>
   </section>
 
-  <section>
-    <h2>核心参数</h2>
-    <div class="card">
-      <p style="font-size:11.5px;color:var(--muted);margin:-2px 0 8px">典型参数，实际以设备铭牌与工艺文件为准</p>
-      <div class="spec"><div class="k">封口方式</div><div class="v">激光焊 / 钢珠封口</div><div class="k">焊接功率</div><div class="v">按工艺卡</div><div class="k">气密要求</div><div class="v">按工艺标准</div><div class="k">检测</div><div class="v">焊缝外观 + 氦检联线</div></div>
-    </div>
+  <section id="s2">
+    <div class="sh"><span>02</span><h2>核心参数</h2></div>
+    <p class="note">典型参数，实际以设备铭牌与工艺文件为准</p>
+    <div class="card"><div class="spec"><div>封口方式</div><div>激光焊 / 钢珠封口</div><div>焊接功率</div><div>按工艺卡</div><div>气密要求</div><div>按工艺标准</div><div>检测</div><div>焊缝外观 + 氦检联线</div></div></div>
   </section>
 
-  <section id="guide">
-    <h2>操作指南</h2>
-    <div class="card guide"><div class="g"><i>1</i>开机前</div><ol class="steps"><li>确认注液孔清洁、无电解液残留（残留会导致气孔）。</li><li>检查激光镜片与保护气。</li><li>确认联线氦检设备处于待机状态。</li></ol><div class="g"><i>2</i>封口</div><ol class="steps"><li>首件做焊缝外观与气密检测。</li><li>批量中按抽检频次确认焊缝质量。</li><li>异常品隔离并追溯同批。</li></ol><div class="g"><i>3</i>停机</div><ol class="steps"><li>清洁工位与镜片，电解液残留需及时清除。</li><li>记录功率、速度与不良数。</li></ol></div>
+  <section id="s3">
+    <div class="sh"><span>03</span><h2>操作指南</h2></div>
+    <div class="card"><div class="tl"><div class="grp"><div class="n">1</div><h3>开机前</h3><ol class="steps"><li>确认注液孔清洁、无电解液残留（残留会导致气孔）。</li><li>检查激光镜片与保护气。</li><li>确认联线氦检设备处于待机状态。</li></ol></div><div class="grp"><div class="n">2</div><h3>封口</h3><ol class="steps"><li>首件做焊缝外观与气密检测。</li><li>批量中按抽检频次确认焊缝质量。</li><li>异常品隔离并追溯同批。</li></ol></div><div class="grp"><div class="n">3</div><h3>停机</h3><ol class="steps"><li>清洁工位与镜片，电解液残留需及时清除。</li><li>记录功率、速度与不良数。</li></ol></div></div></div>
   </section>
 
-  <section>
-    <h2>安全提示</h2>
-    <div class="card safety"><ul class="sfl"><li>电解液有腐蚀性，接触皮肤立即大量清水冲洗。</li><li>激光作业关闭防护门，佩戴防护眼镜。</li><li>焊接烟尘需抽风处理。</li></ul></div>
+  <section id="s4">
+    <div class="sh"><span>04</span><h2>安全提示</h2></div>
+    <div class="card safety"><ul><li>电解液有腐蚀性，接触皮肤立即大量清水冲洗。</li><li>激光作业关闭防护门，佩戴防护眼镜。</li><li>焊接烟尘需抽风处理。</li></ul></div>
   </section>
 
-  <section id="maint">
-    <h2>维护保养</h2>
+  <section id="s5">
+    <div class="sh"><span>05</span><h2>维护保养</h2></div>
     <div class="card">
       <table class="tbl">
         <thead><tr><th>项目</th><th>周期</th><th>做法</th></tr></thead>
@@ -204,46 +282,44 @@ footer code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#64748B;back
     </div>
   </section>
 
-  <section id="faults">
-    <h2>故障自查</h2>
-    <div class="card"><details><summary>封口气孔、漏气</summary><div class="dbody"><div class="row"><span class="lbl">原因</span>注液孔有电解液残留、功率不足</div><div class="row"><span class="lbl">处理</span>清洁注液孔，按工艺卡调整功率；漏气品隔离。</div></div></details><details><summary>焊穿壳体</summary><div class="dbody"><div class="row"><span class="lbl">原因</span>功率过高或焊接时间过长</div><div class="row"><span class="lbl">处理</span>下调功率与时间，复核参数。</div></div></details><details><summary>焊缝偏移</summary><div class="dbody"><div class="row"><span class="lbl">原因</span>定位夹具磨损</div><div class="row"><span class="lbl">处理</span>更换定位销，重新对中。</div></div></details></div>
+  <section id="s6">
+    <div class="sh"><span>06</span><h2>故障自查</h2></div>
+    <p class="note">点开对应现象，按"原因 → 处理"顺序排查</p>
+    <div class="card"><div class="fx"><button class="fx-q" type="button"><span class="s"></span>封口气孔、漏气<span class="c"></span></button><div class="fx-a"><div class="fx-row"><b>可能原因</b><p>注液孔有电解液残留、功率不足</p></div><div class="fx-row"><b>处理方法</b><p>清洁注液孔，按工艺卡调整功率；漏气品隔离。</p></div><a class="fx-call" href="tel:0771-XXXXXXX">按此处理仍不行 → 一键报修</a></div></div><div class="fx"><button class="fx-q" type="button"><span class="s"></span>焊穿壳体<span class="c"></span></button><div class="fx-a"><div class="fx-row"><b>可能原因</b><p>功率过高或焊接时间过长</p></div><div class="fx-row"><b>处理方法</b><p>下调功率与时间，复核参数。</p></div><a class="fx-call" href="tel:0771-XXXXXXX">按此处理仍不行 → 一键报修</a></div></div><div class="fx"><button class="fx-q" type="button"><span class="s"></span>焊缝偏移<span class="c"></span></button><div class="fx-a"><div class="fx-row"><b>可能原因</b><p>定位夹具磨损</p></div><div class="fx-row"><b>处理方法</b><p>更换定位销，重新对中。</p></div><a class="fx-call" href="tel:0771-XXXXXXX">按此处理仍不行 → 一键报修</a></div></div></div>
   </section>
 
-  <section>
-    <h2>耗材与备件</h2>
-    <div class="card"><div class="part"><span class="n">保护镜片</span><span class="c">按机型</span><span style="color:#64748B;font-size:12px">易损</span></div><div class="part"><span class="n">封口钢珠</span><span class="c">按规格</span><span style="color:#64748B;font-size:12px">耗材</span></div><div class="part"><span class="n">定位夹具</span><span class="c">按机型</span><span style="color:#64748B;font-size:12px">磨损更换</span></div></div>
+  <section id="s7">
+    <div class="sh"><span>07</span><h2>耗材与备件</h2></div>
+    <div class="card"><div class="part"><span class="n">保护镜片</span><span class="c">按机型</span><span class="r">易损</span></div><div class="part"><span class="n">封口钢珠</span><span class="c">按规格</span><span class="r">耗材</span></div><div class="part"><span class="n">定位夹具</span><span class="c">按机型</span><span class="r">磨损更换</span></div></div>
   </section>
 
-  <section>
-    <h2>深度资料</h2>
+  <section id="s8">
+    <div class="sh"><span>08</span><h2>深度资料</h2></div>
     <div class="card">
       <p style="font-size:13px;color:var(--muted)">封口工艺参数与气密判定标准仅对维保人员开放。</p>
       <div class="lock-in">
         <input id="sn" inputmode="numeric" maxlength="8" placeholder="输入设备序列号后 4 位" autocomplete="off">
-        <button id="unlock">查看</button>
+        <button id="unlock" type="button">查看</button>
       </div>
       <div class="err" id="err">序列号后 4 位不正确，请核对机身铭牌。</div>
       <div class="doclist" id="docs"><div class="doc"><div><div class="d1">封口参数表</div><div class="d2">Excel</div></div><a href="#">打开</a></div><div class="doc"><div><div class="d1">气密判定标准</div><div class="d2">PDF</div></div><a href="#">打开</a></div><div class="doc"><div><div class="d1">焊缝图示</div><div class="d2">PDF</div></div><a href="#">打开</a></div></div>
     </div>
   </section>
 
-  <section>
-    <h2>售后服务</h2>
+  <section id="s9">
+    <div class="sh"><span>09</span><h2>售后服务</h2></div>
     <div class="svc">
       <a class="primary" href="tel:0771-XXXXXXX">电话报修<small>0771-XXXXXXX</small></a>
-      <a href="#">宁福设备科<small>扫码或搜索添加</small></a>
+      <a href="#">设备科微信<small>宁福设备科</small></a>
     </div>
-    <div class="card" style="margin-top:10px">
-      <p style="font-size:13px;margin:0;color:var(--muted)">服务时间 周一至周六 08:00–20:00 · 报修时请提供序列号 <b style="color:var(--ink)">NF-FK-0003</b>，可节省 5 分钟核对时间。</p>
+    <div class="card" style="margin-top:9px">
+      <p style="font-size:12.5px;margin:0;color:var(--muted)">服务时间 周一至周六 08:00–20:00。报修时提供序列号 <b style="color:var(--ink)">NF-FK-0003</b>，可省 5 分钟核对。</p>
     </div>
-  </section>
-
-  <section>
-    <div class="card">
-      <p style="font-size:13px;margin:0 0 4px;font-weight:600">这页资料对你有帮助吗？</p>
+    <div class="card" style="margin-top:9px">
+      <p style="font-size:13px;margin:0 0 2px;font-weight:700">这页资料对你有帮助吗？</p>
       <div class="fb">
         <button data-fb="有用">有用</button>
-        <button data-fb="没解决问题">没解决</button>
+        <button data-fb="没解决">没解决</button>
         <button data-fb="资料有误">资料有误</button>
       </div>
     </div>
@@ -251,40 +327,131 @@ footer code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#64748B;back
 
   <footer>
     短码 <code>FK2M6N</code> · 手输地址 <code>tangyu720.github.io/zlzdh/d/FK2M6N/</code><br>
-    内容更新 2026-12-01 · 维护人 设备科<br>
-    本页为静态页面，二维码永久有效，内容更新后重新扫码即可看到最新版本。
+    更新 2026-12-01 · 维护 设备科 · 本页支持离线打开
   </footer>
 </div>
+
+<div class="bar"><div class="bar-in">
+  <a class="main" href="tel:0771-XXXXXXX">一键报修</a>
+  <button class="sec" id="barCk" type="button">点检打卡</button>
+</div></div>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-body">
+    <div class="grip"></div>
+    <h3>班前点检 · 封口焊接机</h3>
+    <p class="hint">NF-FK-0003 · 勾选完成的项目后提交，记录存于本机</p>
+    <ul class="ck" id="ckList"></ul>
+    <button class="submit" id="ckSubmit" type="button">提交点检</button>
+    <div class="done" id="ckDone"></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
+
 <script>
 (function(){
+  var CODE = "FK2M6N";
+  var CHECK = [["清洁镜片与工位", "电解液残留腐蚀设备"], ["检查保护气", "影响焊缝成形"], ["急停与安全门", "急停按钮按下可停机，安全门/光栅有效"], ["防护与标识", "防护罩齐全，警示标识清晰无破损"], ["线缆与接地", "电源线无破损，接地可靠，无临时接线"], ["现场环境", "设备周边通道畅通，无积液、无杂物堆放"]];
+  var TEL = "0771-XXXXXXX";
+
+  /* ---- 滚动出现迷你栏 ---- */
+  var mini = document.getElementById("mini");
+  var onScroll = function(){ mini.classList.toggle("on", window.scrollY > 240); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---- 故障自查展开 ---- */
+  document.querySelectorAll(".fx").forEach(function(fx){
+    fx.querySelector(".fx-q").addEventListener("click", function(){
+      var was = fx.classList.contains("on");
+      document.querySelectorAll(".fx").forEach(function(o){ o.classList.remove("on"); });
+      if(!was) fx.classList.add("on");
+    });
+  });
+
+  /* ---- 深度资料解锁 ---- */
   var sn = "NF-FK-0003".replace(/\s/g,"");
-  var tail = sn.slice(-4);
-  var btn = document.getElementById("unlock");
-  btn.addEventListener("click", function(){
+  var tail = sn.slice(-4).toUpperCase();
+  document.getElementById("unlock").addEventListener("click", function(){
     var v = document.getElementById("sn").value.trim().toUpperCase();
-    if (v === tail) {
+    if(v === tail){
       document.getElementById("docs").style.display = "block";
       document.getElementById("err").style.display = "none";
-      btn.textContent = "已解锁";
-      btn.disabled = true;
+      this.textContent = "已解锁"; this.disabled = true;
       document.getElementById("sn").disabled = true;
     } else {
       document.getElementById("err").style.display = "block";
     }
   });
-  var t = document.getElementById("toast");
-  var timer;
+
+  /* ---- 点检打卡（本机记录） ---- */
+  var today = new Date();
+  var dayKey = today.getFullYear() + "-" + ("0"+(today.getMonth()+1)).slice(-2) + "-" + ("0"+today.getDate()).slice(-2);
+  var storeKey = "ck:" + CODE + ":" + dayKey;
+  var list = document.getElementById("ckList");
+  CHECK.forEach(function(t, i){
+    var li = document.createElement("li");
+    li.innerHTML = '<label><input type="checkbox" data-i="'+i+'"><span class="tx"><b>'+t[0]+'</b>'+t[1]+'</span></label>';
+    list.appendChild(li);
+  });
+  var submitBtn = document.getElementById("ckSubmit");
+  var doneBox = document.getElementById("ckDone");
+  var barCk = document.getElementById("barCk");
+
+  function saved(){ try { return JSON.parse(localStorage.getItem(storeKey) || "null"); } catch(e){ return null; } }
+  function paint(){
+    var s = saved();
+    if(s){
+      submitBtn.disabled = true; submitBtn.textContent = "今日已提交";
+      doneBox.style.display = "block";
+      doneBox.textContent = "已于 " + s.t + " 提交，" + s.n + "/" + CHECK.length + " 项完成";
+      barCk.textContent = "已点检 " + s.t;
+      barCk.classList.add("done");
+    }
+  }
+  paint();
+
+  function openSheet(){
+    document.getElementById("sheet").classList.add("on");
+    var s = saved();
+    if(s){ s.ok.forEach(function(i){ var el = document.querySelector('.ck input[data-i="'+i+'"]'); if(el) el.checked = true; }); }
+  }
+  function closeSheet(){ document.getElementById("sheet").classList.remove("on"); }
+  document.getElementById("openCk").addEventListener("click", openSheet);
+  if(location.hash === "#ck"){ setTimeout(openSheet, 300); }
+  barCk.addEventListener("click", openSheet);
+  document.getElementById("sheetBg").addEventListener("click", closeSheet);
+
+  submitBtn.addEventListener("click", function(){
+    var ok = [];
+    document.querySelectorAll(".ck input").forEach(function(el){ if(el.checked) ok.push(parseInt(el.dataset.i,10)); });
+    if(ok.length === 0){ toast("请至少勾选一项"); return; }
+    var d = new Date();
+    var rec = { t: ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2), n: ok.length, ok: ok };
+    try { localStorage.setItem(storeKey, JSON.stringify(rec)); } catch(e){}
+    paint(); closeSheet(); toast("点检已记录（本机）");
+  });
+
+  /* ---- 反馈 ---- */
+  var t = document.getElementById("toast"), timer;
+  function toast(msg){
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(timer); timer = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
   document.querySelectorAll("[data-fb]").forEach(function(b){
     b.addEventListener("click", function(){
-      t.textContent = "已记录：" + b.getAttribute("data-fb") + "，谢谢反馈";
-      t.classList.add("on");
-      clearTimeout(timer);
-      timer = setTimeout(function(){ t.classList.remove("on"); }, 1800);
-      document.querySelectorAll("[data-fb]").forEach(function(x){ x.style.background="#F1F5F9"; });
+      toast("已记录：" + b.getAttribute("data-fb"));
+      document.querySelectorAll("[data-fb]").forEach(function(x){ x.style.background="#fff"; });
       b.style.background = "#DBEAFE";
     });
   });
+
+  /* ---- PWA ---- */
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("https://tangyu720.github.io/zlzdh/sw.js", {scope:"https://tangyu720.github.io/zlzdh/"}).catch(function(){});
+    });
+  }
 })();
 </script>
 </body>

@@ -1,0 +1,17 @@
+{
+  "name": "广西宁福新能源 设备档案",
+  "short_name": "设备档案",
+  "start_url": "https://tangyu720.github.io/zlzdh/",
+  "scope": "https://tangyu720.github.io/zlzdh/",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#0A1628",
+  "icons": [
+    {
+      "src": "https://tangyu720.github.io/zlzdh/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
