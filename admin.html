@@ -153,6 +153,20 @@ $("loginBtn").onclick = function () {
     toast("登录失败：" + e.message, 1);
   }).finally(function () { self.disabled = false; self.textContent = "登录"; });
 };
+/* 只读预览：不带 Token 也能看表单结构，但保存被禁用 */
+(function preview() {
+  if (location.search.indexOf("preview=1") < 0) return;
+  state.readonly = true;
+  Promise.all([fetch("devices.json").then(function (r) { return r.json(); }),
+               fetch("template.html").then(function (r) { return r.text(); })])
+    .then(function (res) {
+      state.cfg = res[0]; state.tpl = res[1];
+      $("loginView").style.display = "none"; $("appView").style.display = "block";
+      $("who").textContent = "只读预览（不能保存）";
+      $("saveBtn").disabled = true;
+      renderList(); select(0);
+    });
+})();
 (function autologin() {
   var t = localStorage.getItem("dsh_tok"), p = localStorage.getItem("dsh_pwd");
   if (t && p) { $("tok").value = t; $("pwd").value = p; $("loginBtn").click(); }
@@ -337,6 +351,7 @@ function collect() {
   m.docs = m.docs || [];
 }
 function save() {
+  if (state.readonly) return toast("只读预览模式不能保存", 1);
   try { collect(); } catch (e) { return toast("保存失败：" + e.message, 1); }
   var dev = state.cfg.devices[state.idx], m = state.cfg.models[dev.model];
   var html;
