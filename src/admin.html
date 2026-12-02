@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备档案 · 管理后台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0B1220;--ink2:#41506B;--muted:#7A879C;--line:#E6EAF1;--bg:#F4F6FA;
+  --brand:#1657E8;--brand-soft:#EDF3FF;--brand-line:#D8E4FC;--ok:#0E9F6E;--warn:#C2410C;--danger:#DC2626}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+a{color:var(--brand)}
+/* login */
+.login{max-width:400px;margin:9vh auto;padding:0 20px}
+.login .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.login h1{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+.login p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+input,textarea,select,button{font:inherit;color:inherit}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#F8FAFD;outline:none}
+.fld input:focus{border-color:#93B4F7;background:#fff;box-shadow:0 0 0 3px #EAF0FE}
+.btn{border:0;border-radius:11px;background:var(--brand);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;cursor:pointer}
+.btn:disabled{background:#C3D0E4;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+/* shell */
+.top{position:sticky;top:0;z-index:20;background:#0A1628;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:15px;font-weight:800}
+.role{font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(99,164,255,.16);color:#9EC0FF;border:1px solid rgba(99,164,255,.3);font-weight:700}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.6);font-size:13px;font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer}
+.nav button.on{background:rgba(255,255,255,.1);color:#fff}
+.who{font-size:12px;color:rgba(255,255,255,.5)}
+main{max-width:1120px;margin:20px auto;padding:0 18px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 14px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 .n{font-family:monospace;font-size:10.5px;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:6px;padding:2px 6px}
+/* home */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
+.tile:hover{border-color:#C7D8F8;box-shadow:0 8px 20px rgba(22,87,232,.08)}
+.tile .k{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.tile .t{font-size:13px;font-weight:700;margin-top:2px}
+.tile .d{font-size:11.5px;color:var(--muted);margin-top:3px}
+.tile.hot .k{color:var(--warn)}
+/* list */
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F1F4F9}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:700}
+.row .mut{font-size:11.5px;color:var(--muted)}
+.row .grow{flex:1;min-width:0}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid}
+.tag.e{background:#ECFDF5;color:#0E9F6E;border-color:#CFF3E2}
+.tag.w{background:#FFF8EC;color:#C2410C;border-color:#FBD9A5}
+.tag.n{background:#F1F5F9;color:#64748B;border-color:#E2E8F0}
+/* editor */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+textarea{width:100%;min-height:88px;resize:vertical;line-height:1.6;font-size:13px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#F8FAFD;outline:none}
+textarea:focus{border-color:#93B4F7;background:#fff;box-shadow:0 0 0 3px #EAF0FE}
+textarea.code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.hint code{background:#EEF3FA;padding:1px 5px;border-radius:4px}
+.item{border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px;background:#FBFCFE}
+.item input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#fff;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+  padding:10px 18px;display:flex;gap:10px;justify-content:flex-end;backdrop-filter:blur(10px)}
+.bar .grow{flex:1;font-size:12px;color:var(--muted);align-self:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;color:var(--muted);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid #F1F4F9;vertical-align:top}
+.toast{position:fixed;right:18px;bottom:80px;background:#0B1220;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:none}.toast.err{background:#B91C1C}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chk label{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer;background:#fff}
+.chk input{margin-right:4px}
+</style>
+</head>
+<body>
+<div id="loginView" class="login"><div class="box">
+  <h1>设备档案 · 管理后台</h1>
+  <p>账号由超级管理员分配。登录后只能看到你被授权的设备。</p>
+  <div class="fld"><label>账号</label><input id="u" autocomplete="username"></div>
+  <div class="fld"><label>密码</label><input id="p" type="password" autocomplete="current-password"></div>
+  <button class="btn" id="loginBtn" style="width:100%">登录</button>
+</div></div>
+
+<div id="app" style="display:none">
+  <div class="top">
+    <h1>设备档案</h1><span class="role" id="roleTag"></span>
+    <div class="nav" id="nav"></div>
+    <span class="who" id="who"></span>
+    <button class="btn ghost sm" id="logout">退出</button>
+  </div>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="render.js"></script>
+<script>
+var S = { user: null, devices: [], cfg: null, view: "home", code: null, models: null, site: null };
+var $ = function (id) { return document.getElementById(id); };
+function toast(m, e) { var t = $("toast"); t.textContent = m; t.className = "toast on" + (e ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(function () { t.className = "toast"; }, 2200); }
+function api(p, opt) {
+  return fetch("/api/" + p, Object.assign({ headers: { "Content-Type": "application/json" } }, opt || {}))
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.ok === false) throw new Error(j.error || r.status); return j; }); });
+}
+function esc(s) { return DeviceRender.esc(s); }
+var NAV = {
+  super: [["home", "工作台"], ["devices", "设备"], ["pending", "待审"], ["users", "账号"], ["audit", "日志"], ["versions", "版本"]],
+  publisher: [["home", "工作台"], ["devices", "设备"], ["pending", "待审"], ["versions", "版本"]],
+  editor: [["home", "工作台"], ["devices", "我的设备"]]
+};
+
+$("loginBtn").onclick = function () {
+  var b = this; b.disabled = true;
+  api("login", { method: "POST", body: JSON.stringify({ username: $("u").value.trim(), password: $("p").value }) })
+    .then(boot).catch(function (e) { toast(e.message, 1); }).finally(function () { b.disabled = false; });
+};
+$("p").onkeydown = function (e) { if (e.key === "Enter") $("loginBtn").click(); };
+$("logout").onclick = function () { api("logout", { method: "POST" }).then(function () { location.reload(); }); };
+
+function boot() {
+  return api("me").then(function (r) {
+    S.user = r.user;
+    $("loginView").style.display = "none"; $("app").style.display = "block";
+    $("roleTag").textContent = r.user.roleName;
+    $("who").textContent = r.user.username + (r.user.scope ? " · 授权 " + r.user.scope.length + " 台" : " · 全部设备");
+    $("nav").innerHTML = NAV[r.user.role].map(function (n) {
+      return '<button data-v="' + n[0] + '">' + n[1] + "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("nav").children, function (b) { b.onclick = function () { go(b.dataset.v); }; });
+    return go("home");
+  }).catch(function () { /* 未登录 */ });
+}
+function go(v) {
+  S.view = v;
+  if ($("nav").children.length) Array.prototype.forEach.call($("nav").children, function (b) { b.classList.toggle("on", b.dataset.v === v); });
+  if (v === "home") return renderHome();
+  if (v === "devices") return renderDevices();
+  if (v === "editor") return renderEditor();
+  if (v === "pending") return renderPending();
+  if (v === "users") return renderUsers();
+  if (v === "audit") return renderAudit();
+  if (v === "versions") return renderVersions();
+}
+function role() { return S.user.role; }
+
+/* ---------------- 工作台 ---------------- */
+function renderHome() {
+  return api("devices").then(function (r) {
+    S.devices = r.devices;
+    var mine = r.devices.filter(function (d) { return d.canEdit; });
+    var drafts = r.devices.filter(function (d) { return d.draft === "draft" || d.draft === "submitted"; });
+    if (role() === "editor") {
+      $("main").innerHTML = '<div class="card"><h2><span class="n">待办</span>我的设备（' + mine.length + ' 台）</h2>' +
+        mine.map(function (d) {
+          return '<div class="row"><div class="grow"><div class="nm">' + d.name + '</div><div class="mut">' + d.code + " · " + d.stage + " · " + d.location + "</div></div>" +
+            (d.draft === "draft" ? '<span class="tag w">有草稿</span>' : d.draft === "submitted" ? '<span class="tag n">审核中</span>' : '<span class="tag e">可编辑</span>') +
+            '<button class="btn sm" data-c="' + d.code + '">编辑</button></div>';
+        }).join("") + "</div>" +
+        '<div class="card"><p class="hint" style="margin:0">改完先「保存草稿」，再「提交审核」；通过后自动发布，你会在设备页看到更新。</p></div>';
+      bindOpen();
+      return;
+    }
+    var pend = role() === "super" || role() === "publisher";
+    $("main").innerHTML = '<div class="tiles">' +
+      (pend ? '<div class="tile hot" data-go="pending"><div class="k">' + (drafts.filter(function (d) { return d.draft === "submitted"; }).length) + '</div><div class="t">待审核发布</div><div class="d">点进去逐条处理</div></div>' : "") +
+      '<div class="tile" data-go="devices"><div class="k">' + r.devices.length + '</div><div class="t">台设备</div><div class="d">' + r.devices.filter(function (d) { return d.canEdit; }).length + " 台你可编辑</div></div>" +
+      (role() === "super" ? '<div class="tile" data-go="users"><div class="k" id="uc">-</div><div class="t">账号</div><div class="d">新增、改角色、限定设备</div></div>' : "") +
+      (role() === "super" ? '<div class="tile" data-go="audit"><div class="k">日志</div><div class="t">谁改了什么</div><div class="d">不可修改，可导出</div></div>' : "") +
+      "</div>";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (t) { t.onclick = function () { go(t.dataset.go); }; });
+    if (role() === "super") api("users").then(function (x) { var e = $("uc"); if (e) e.textContent = x.users.length; });
+  });
+}
+function bindOpen() {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-c]"), function (b) {
+    b.onclick = function () { S.code = b.dataset.c; go("editor"); };
+  });
+}
+
+/* ---------------- 设备列表 ---------------- */
+function renderDevices() {
+  return api("devices").then(function (r) {
+    S.devices = r.devices;
+    $("main").innerHTML = '<div class="card"><h2><span class="n">设备</span>全部 ' + r.devices.length + ' 台</h2>' +
+      r.devices.map(function (d) {
+        return '<div class="row"><div class="grow"><div class="nm">' + d.name + '</div><div class="mut">' +
+          d.code + " · " + d.stage + " · " + d.location + " · " + d.serial + '</div></div>' +
+          (d.canEdit ? '<span class="tag e">可编辑</span><button class="btn sm" data-c="' + d.code + '">编辑</button>'
+                     : '<span class="tag n">只读</span><a class="btn sm ghost" href="/d/' + d.code + '/" target="_blank">查看</a>') +
+          "</div>";
+      }).join("") + "</div>";
+    bindOpen();
+  });
+}
+
+/* ---------------- 编辑器 ---------------- */
+function lines(a, s) { return a.map(function (r) { return r.join(s); }).join("\n"); }
+function plines(t, s, n) {
+  return t.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+    var p = l.split(s).map(function (x) { return x.trim(); });
+    while (p.length < n) p.push("");
+    return p.slice(0, n);
+  });
+}
+function renderEditor() {
+  return api("device/" + S.code).then(function (r) {
+    S.dev = r; S.site = r.site; S.models = r.models;
+    var m = r.draft && r.draft.data.model ? r.draft.data.model : r.model;
+    var dv = r.draft && r.draft.data.dev ? r.draft.data.dev : r.dev;
+    var ro = !r.canEdit;
+    var vids = (m.videos || []).map(function (v, i) {
+      return '<div class="item" data-v="' + i + '"><input class="vt" value="' + esc(v.t) + '" placeholder="视频标题">' +
+        '<input class="vs" value="' + esc(v.s) + '" placeholder="uploads/xx.mp4 或外链">' +
+        '<div style="display:flex;gap:8px;align-items:center"><button class="btn sm ghost up" type="button">上传</button>' +
+        '<input type="file" accept="video/*" hidden><button class="btn sm danger del" type="button">删除</button></div></div>';
+    }).join("");
+    var docs = (m.docs || []).map(function (d, i) {
+      return '<div class="item" data-d="' + i + '"><input class="dt" value="' + esc(d.t) + '" placeholder="文件标题">' +
+        '<input class="ds" value="' + esc(d.s) + '" placeholder="uploads/xx.pdf 或链接">' +
+        '<input class="dn" value="' + esc(d.n || "") + '" placeholder="版本/生效日期">' +
+        '<div style="display:flex;gap:8px;align-items:center"><button class="btn sm ghost up" type="button">上传</button>' +
+        '<input type="file" hidden><button class="btn sm danger del" type="button">删除</button></div></div>';
+    }).join("");
+
+    $("main").innerHTML =
+      '<div class="card" style="display:flex;align-items:center;gap:12px"><div class="grow"><b>' + esc(m.name) + '</b>' +
+      '<div class="mut">' + r.dev.code + " · " + r.dev.serial + (ro ? " · 只读" : "") + '</div></div>' +
+      (r.draft ? '<span class="tag w">' + (r.draft.status === "submitted" ? "审核中" : "草稿 by " + esc(r.draft.username)) + "</span>" : "") +
+      '<a class="btn sm ghost" href="/d/' + r.dev.code + '/" target="_blank">预览线上</a></div>' +
+
+      '<div class="card"><h2><span class="n">01</span>基本信息</h2><div class="grid2">' +
+      '<div class="fld"><label>设备名称</label><input id="f_name" value="' + esc(m.name) + '"></div>' +
+      '<div class="fld"><label>工序</label><input id="f_stage" value="' + esc(m.stage) + '"></div></div>' +
+      '<div class="fld"><label>一句话定位</label><input id="f_tag" value="' + esc(m.tagline) + '"></div>' +
+      '<div class="fld"><label>产品介绍</label><textarea id="f_intro">' + esc(m.intro) + '</textarea></div>' +
+      '<div class="fld"><label>亮点（逗号分隔）</label><input id="f_hl" value="' + esc(m.highlights.join("，")) + '"></div>' +
+      '<div class="grid2"><div class="fld"><label>序列号</label><input id="f_sn" value="' + esc(dv.serial) + '"></div>' +
+      '<div class="fld"><label>安装位置</label><input id="f_loc" value="' + esc(dv.location) + '"></div></div>' +
+      '<div class="grid2"><div class="fld"><label>出厂日期</label><input id="f_mfg" value="' + dv.mfg + '"></div>' +
+      '<div class="fld"><label>保修月数</label><input id="f_war" value="' + dv.warrantyMonths + '"></div></div></div>' +
+
+      '<div class="card"><h2><span class="n">02</span>参数与工艺设定</h2><textarea class="code" id="f_specs" rows="9">' + esc(lines(m.specs, " | ")) + '</textarea>' +
+      '<p class="hint">每行 <code>项目 | 设定值/范围</code></p></div>' +
+
+      '<div class="card"><h2><span class="n">03</span>操作指南</h2><textarea class="code" id="f_guide" rows="9">' +
+      esc(m.guide.map(function (g) { return g.title + " :: " + g.steps.join(" | "); }).join("\n")) + '</textarea>' +
+      '<p class="hint">每行 <code>组名 :: 步骤1 | 步骤2</code></p></div>' +
+
+      '<div class="card"><h2><span class="n">03+</span>操作视频</h2><div id="vlist">' + vids + '</div>' +
+      '<button class="btn sm ghost" id="addV" type="button">+ 添加视频</button></div>' +
+
+      '<div class="card"><h2><span class="n">04</span>安全提示</h2><textarea class="code" id="f_safe" rows="4">' + esc((m.safety || []).join("\n")) + '</textarea></div>' +
+
+      '<div class="card"><h2><span class="n">05</span>维护保养</h2><textarea class="code" id="f_maint" rows="7">' + esc(lines(m.maintenance, " | ")) + '</textarea>' +
+      '<p class="hint">每行 <code>项目 | 周期 | 做法</code>（周期写“每班”会进点检清单）</p></div>' +
+
+      '<div class="card"><h2><span class="n">06</span>故障自查</h2><textarea class="code" id="f_fault" rows="8">' +
+      esc(m.faults.map(function (f) { return [f.q, f.cause, f.fix].join(" | "); }).join("\n")) + '</textarea>' +
+      '<p class="hint">每行 <code>现象 | 原因 | 处理</code></p></div>' +
+
+      '<div class="card"><h2><span class="n">07</span>耗材与备件</h2><textarea class="code" id="f_parts" rows="5">' + esc(lines(m.parts, " | ")) + '</textarea></div>' +
+
+      '<div class="card"><h2><span class="n">08</span>SOP 与作业文件</h2><div id="dlist">' + docs + '</div>' +
+      '<button class="btn sm ghost" id="addD" type="button">+ 添加文件</button></div>' +
+
+      '<div class="card"><h2><span class="n">09</span>深度资料</h2>' +
+      '<div class="fld"><label>说明</label><input id="f_ldesc" value="' + esc(m.locked.desc) + '"></div>' +
+      '<textarea class="code" id="f_ldocs" rows="4">' + esc(lines(m.locked.items, " | ")) + '</textarea></div>';
+
+    if (!ro) {
+      var bar = document.createElement("div");
+      bar.className = "bar";
+      bar.innerHTML = '<span class="grow" id="dstate"></span>' +
+        '<button class="btn ghost" id="saveDraft">保存草稿</button>' +
+        '<button class="btn" id="submitD">提交审核</button>';
+      $("main").appendChild(bar);
+      $("saveDraft").onclick = function () { save("draft"); };
+      $("submitD").onclick = function () { save("submit"); };
+      $("addV").onclick = function () { m.videos = m.videos || []; m.videos.push({ t: "", s: "", k: "file" }); renderEditor(); };
+      $("addD").onclick = function () { m.docs = m.docs || []; m.docs.push({ t: "", s: "", k: "PDF", n: "" }); renderEditor(); };
+      bindUpload();
+    } else {
+      Array.prototype.forEach.call(document.querySelectorAll("input,textarea"), function (x) { x.disabled = true; });
+    }
+  });
+}
+function bindUpload() {
+  function up(file, cb) {
+    if (file.size > 15 * 1024 * 1024) return toast("超过 15MB，请压缩或改用外链", 1);
+    var fd = new FormData(); fd.append("file", file);
+    fetch("/api/upload", { method: "POST", body: fd }).then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error); cb(j.path); toast("上传成功"); })
+      .catch(function (e) { toast("上传失败：" + e.message, 1); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#vlist .item"), function (it) {
+    var i = it.querySelector("input[type=file]");
+    it.querySelector(".up").onclick = function () { i.click(); };
+    i.onchange = function () { if (i.files[0]) up(i.files[0], function (p) { it.querySelector(".vs").value = "../../" + p; }); };
+    it.querySelector(".del").onclick = function () { S.cur.videos.splice(+it.dataset.v, 1); renderEditor(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#dlist .item"), function (it) {
+    var i = it.querySelector("input[type=file]");
+    it.querySelector(".up").onclick = function () { i.click(); };
+    i.onchange = function () { if (i.files[0]) up(i.files[0], function (p) { it.querySelector(".ds").value = "../../" + p; }); };
+    it.querySelector(".del").onclick = function () { S.cur.docs.splice(+it.dataset.d, 1); renderEditor(); };
+  });
+}
+function collect() {
+  var m = {
+    name: $("f_name").value.trim(), stage: $("f_stage").value.trim(), tagline: $("f_tag").value.trim(),
+    intro: $("f_intro").value.trim(),
+    highlights: $("f_hl").value.split(/[，,]/).map(function (s) { return s.trim(); }).filter(Boolean),
+    specs: plines($("f_specs").value, "|", 2),
+    guide: plines($("f_guide").value, "::", 2).map(function (p) {
+      return { title: p[0], steps: p[1].split("|").map(function (s) { return s.trim(); }).filter(Boolean) };
+    }),
+    safety: $("f_safe").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
+    maintenance: plines($("f_maint").value, "|", 3),
+    faults: plines($("f_fault").value, "|", 3).map(function (p) { return { q: p[0], cause: p[1], fix: p[2] }; }),
+    parts: plines($("f_parts").value, "|", 3),
+    videos: Array.prototype.map.call(document.querySelectorAll("#vlist .item"), function (it) {
+      return { t: it.querySelector(".vt").value.trim(), s: it.querySelector(".vs").value.trim(), k: "file" };
+    }).filter(function (v) { return v.s; }),
+    docs: Array.prototype.map.call(document.querySelectorAll("#dlist .item"), function (it) {
+      return { t: it.querySelector(".dt").value.trim() || "作业文件", s: it.querySelector(".ds").value.trim(),
+               k: "PDF", n: it.querySelector(".dn").value.trim() };
+    }).filter(function (d) { return d.s; }),
+    locked: { desc: $("f_ldesc").value.trim(), hint: S.dev.model.locked.hint, items: plines($("f_ldocs").value, "|", 2) }
+  };
+  S.cur = m;
+  return { dev: { serial: $("f_sn").value.trim(), location: $("f_loc").value.trim(),
+                  mfg: $("f_mfg").value.trim(), warrantyMonths: parseInt($("f_war").value, 10) || 12 }, model: m };
+}
+function save(mode) {
+  var d; try { d = collect(); } catch (e) { return toast(e.message, 1); }
+  api("draft", { method: "POST", body: JSON.stringify({ code: S.code, dev: d.dev, model: d.model }) })
+    .then(function () {
+      if (mode === "draft") return toast("草稿已保存，尚未发布");
+      var note = prompt("一句话说明改了什么（给审核人看）：", "");
+      if (note === null) return;
+      return api("submit", { method: "POST", body: JSON.stringify({ code: S.code, note: note }) })
+        .then(function () { toast("已提交审核"); go("devices"); });
+    })
+    .catch(function (e) { toast(e.message, 1); });
+}
+
+/* ---------------- 待审 ---------------- */
+function diffList(cur, nw) {
+  var out = [];
+  ["name", "tagline", "intro"].forEach(function (k) { if (cur[k] !== nw[k]) out.push([k, cur[k], nw[k]]); });
+  ["specs", "guide", "faults", "maintenance", "videos", "docs", "safety"].forEach(function (k) {
+    if (JSON.stringify(cur[k]) !== JSON.stringify(nw[k])) out.push([k, "（有改动）", "（有改动）"]);
+  });
+  return out;
+}
+function renderPending() {
+  return api("pending").then(function (r) {
+    if (!r.items.length) { $("main").innerHTML = '<div class="card"><p class="hint" style="margin:0">暂无待审内容。</p></div>'; return; }
+    $("main").innerHTML = r.items.map(function (it) {
+      var d = it.current ? diffList(it.current.model, it.data.model) : [];
+      return '<div class="card"><h2><span class="n">待审</span>' + esc(it.name || it.code) + " · " + it.code + '</h2>' +
+        '<p class="hint">由 <b>' + esc(it.username) + "</b> 于 " + esc(it.updated) + " 提交" + (it.note ? " · 说明：" + esc(it.note) : "") + "</p>" +
+        (d.length ? '<ul style="font-size:13px;color:#41506B">' + d.map(function (x) { return "<li><b>" + x[0] + "</b>：" + esc(String(x[1]).slice(0, 60)) + " → " + esc(String(x[2]).slice(0, 60)) + "</li>"; }).join("") + "</ul>" : '<p class="hint">字段无变化</p>') +
+        '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-a="ok" data-id="' + it.id + '">通过并发布</button>' +
+        '<button class="btn danger" data-a="no" data-id="' + it.id + '">退回</button></div></div>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-a]"), function (b) {
+      b.onclick = function () {
+        var comment = b.dataset.a === "no" ? (prompt("退回原因：", "") || "") : "";
+        if (b.dataset.a === "no" && comment === null) return;
+        api("review", { method: "POST", body: JSON.stringify({ id: +b.dataset.id, action: b.dataset.a === "ok" ? "approve" : "reject", comment: comment }) })
+          .then(function (x) { toast(b.dataset.a === "ok" ? "已通过并发布" : "已退回"); go("pending"); })
+          .catch(function (e) { toast(e.message, 1); });
+      };
+    });
+  });
+}
+
+/* ---------------- 账号 ---------------- */
+function renderUsers() {
+  return Promise.all([api("users"), api("devices")]).then(function (res) {
+    var us = res[0].users, ds = res[1].devices;
+    $("main").innerHTML = '<div class="card"><h2><span class="n">账号</span>共 ' + us.length + ' 个</h2>' +
+      '<table><thead><tr><th>账号</th><th>角色</th><th>设备范围</th><th>状态</th><th>最近登录</th><th></th></tr></thead><tbody>' +
+      us.map(function (u) {
+        return "<tr><td><b>" + esc(u.username) + "</b></td><td>" + (ROLES[u.role] || u.role) + "</td><td>" +
+          (u.scope ? u.scope.length + " 台" : "全部") + "</td><td>" + (u.active ? "启用" : "停用") + "</td><td>" +
+          esc(u.last_login || "-") + '</td><td><button class="btn sm ghost" data-u="' + u.id + '">改</button></td></tr>';
+      }).join("") + "</tbody></table></div>" +
+
+      '<div class="card"><h2><span class="n">新增</span>创建账号</h2><div class="grid2">' +
+      '<div class="fld"><label>账号</label><input id="nu"></div>' +
+      '<div class="fld"><label>初始密码</label><input id="np"></div></div>' +
+      '<div class="fld"><label>角色</label><select id="nr"><option value="editor">内容编辑（只能改指定设备，需审核）</option>' +
+      '<option value="publisher">审核发布（可审核，可修改全部）</option>' +
+      '<option value="super">超级管理员（账号、日志、版本、发布）</option></select></div>' +
+      '<div class="fld"><label>设备范围（不选=全部）</label><div class="chk" id="nscope">' +
+      ds.map(function (d) { return '<label><input type="checkbox" value="' + d.code + '">' + esc(d.name) + "</label>"; }).join("") +
+      '</div></div><button class="btn" id="nuBtn">创建</button></div>';
+    $("nuBtn").onclick = function () {
+      var scope = Array.prototype.filter.call(document.querySelectorAll("#nscope input"), function (x) { return x.checked; })
+        .map(function (x) { return x.value; });
+      api("users", { method: "POST", body: JSON.stringify({ action: "create", username: $("nu").value.trim(),
+        password: $("np").value, role: $("nr").value, scope: scope.length ? scope : null }) })
+        .then(function () { toast("已创建"); go("users"); }).catch(function (e) { toast(e.message, 1); });
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-u]"), function (b) {
+      b.onclick = function () {
+        var u = us.find(function (x) { return x.id === +b.dataset.u; });
+        var pwd = prompt("重置密码（留空不改）：", "");
+        if (pwd === null) return;
+        var act = { action: "update", id: u.id };
+        if (pwd) act.password = pwd;
+        api("users", { method: "POST", body: JSON.stringify(act) })
+          .then(function () { toast("已更新"); go("users"); }).catch(function (e) { toast(e.message, 1); });
+      };
+    });
+  });
+}
+
+/* ---------------- 日志 ---------------- */
+function renderAudit() {
+  return api("audit").then(function (r) {
+    $("main").innerHTML = '<div class="card"><h2><span class="n">日志</span>最近 ' + r.audit.length + ' 条</h2>' +
+      '<table><thead><tr><th>时间</th><th>账号</th><th>动作</th><th>对象</th><th>说明</th></tr></thead><tbody>' +
+      r.audit.map(function (a) {
+        return "<tr><td>" + esc(a.ts) + "</td><td>" + esc(a.username) + "</td><td><b>" + esc(a.action) +
+          "</b></td><td>" + esc(a.target) + "</td><td>" + esc((a.detail || "").slice(0, 80)) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  });
+}
+function renderVersions() {
+  return api("versions").then(function (r) {
+    $("main").innerHTML = '<div class="card"><h2><span class="n">版本</span>发布快照</h2>' +
+      (r.versions.length ? r.versions.map(function (f) {
+        return '<div class="row"><div class="grow"><div class="nm">' + esc(f) + '</div></div>' +
+          '<button class="btn sm danger" data-r="' + esc(f) + '">回滚到此版本</button></div>';
+      }).join("") : '<p class="hint">还没有发布过快照。</p>') + "</div>";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-r]"), function (b) {
+      b.onclick = function () {
+        if (!confirm("确认回滚到 " + b.dataset.r + " ？会立即重建并发布。")) return;
+        api("rollback", { method: "POST", body: JSON.stringify({ file: b.dataset.r }) })
+          .then(function () { toast("已回滚"); go("versions"); }).catch(function (e) { toast(e.message, 1); });
+      };
+    });
+  });
+}
+var ROLES = { super: "超级管理员", publisher: "审核发布", editor: "内容编辑" };
+boot();
+</script>
+</body>
+</html>
