@@ -7,7 +7,8 @@
     "wechat": "宁福设备科",
     "serviceTime": "周一至周六 08:00–20:00",
     "updated": "2026-12-01",
-    "owner": "设备科"
+    "owner": "设备科",
+    "adminUrl": "http://192.168.1.10:8787/admin.html"
   },
   "models": {
     "ZT2K7M": {

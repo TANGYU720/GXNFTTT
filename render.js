@@ -118,6 +118,7 @@
       SERVICE_TIME: esc(site.serviceTime), UPDATED: site.updated, OWNER: esc(site.owner),
       SHORTURL: esc(site.shortUrlLabel + "/d/" + dev.code + "/"),
       BASE: esc(BASE_URL),
+      ADMIN_HREF: esc((site.adminUrl || (BASE_URL + "/admin.html")) + "?code=" + dev.code),
       CHECK_JSON: JSON.stringify(checkItems(model))
     };
     return Object.keys(tokens).reduce(function (out, k) {
