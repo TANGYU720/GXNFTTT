@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备档案管理后台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0B1220;--ink2:#41506B;--muted:#7A879C;--line:#E6EAF1;--bg:#F4F6FA;
+  --brand:#1657E8;--brand-soft:#EDF3FF;--brand-line:#D8E4FC;--ok:#0E9F6E;--danger:#DC2626}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+a{color:var(--brand)}
+/* login */
+.login{max-width:420px;margin:10vh auto;padding:0 20px}
+.login .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.login h1{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+.login p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}
+input,textarea,select{font:inherit;color:inherit}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.fld input,.fld textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#F8FAFD;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:#93B4F7;background:#fff;box-shadow:0 0 0 3px #EAF0FE}
+.btn{border:0;border-radius:11px;background:var(--brand);color:#fff;font-weight:800;font-size:14px;
+  padding:12px 18px;cursor:pointer;font-family:inherit}
+.btn:disabled{background:#C3D0E4;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+/* app */
+.top{position:sticky;top:0;z-index:10;background:#0A1628;color:#fff;padding:12px 20px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.top .who{margin-left:auto;font-size:12px;color:rgba(255,255,255,.55)}
+.top .btn{padding:8px 14px;font-size:13px}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:18px;max-width:1180px;margin:18px auto;padding:0 20px 80px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.side{position:static!important;max-height:none!important}}
+.side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;height:fit-content;
+  position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.side a{display:block;padding:9px 11px;border-radius:9px;color:var(--ink2);text-decoration:none;font-size:13px}
+.side a:hover{background:#F6F9FF}
+.side a.on{background:var(--brand-soft);color:var(--brand);font-weight:800}
+.side a small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 14px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 .n{font-family:monospace;font-size:10.5px;color:var(--brand);background:var(--brand-soft);
+  border:1px solid var(--brand-line);border-radius:6px;padding:2px 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+textarea{min-height:90px;resize:vertical;line-height:1.6;font-size:13.5px}
+textarea.code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:0}
+.hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.hint code{background:#EEF3FA;padding:1px 5px;border-radius:4px;font-size:11px}
+.item{border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px;background:#FBFCFE}
+.item .line{display:flex;gap:8px;margin-bottom:6px}
+.item .line input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:13px}
+.item .line select{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;font-size:12.5px}
+.item .del{border:0;background:#FEF2F2;color:var(--danger);border-radius:8px;padding:0 10px;font-weight:800;cursor:pointer}
+.tools{display:flex;gap:8px;align-items:center;margin-top:8px}
+.toast{position:fixed;right:20px;bottom:20px;background:#0B1220;color:#fff;padding:11px 18px;border-radius:10px;
+  font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:none}
+.toast.err{background:#B91C1C}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <div class="box">
+    <h1>设备档案 · 管理后台</h1>
+    <p>用 GitHub 授权登录。只有对该仓库有写权限的账号才能修改内容，改完立即生效，不用重新构建。</p>
+    <div class="fld"><label>GitHub Token（ghp_ 或 github_pat_ 开头）</label>
+      <input id="tok" type="password" placeholder="粘贴你的 Token" autocomplete="off"></div>
+    <div class="fld"><label>管理密码（本机二次确认）</label>
+      <input id="pwd" type="password" placeholder="自定义，仅本机校验" autocomplete="off"></div>
+    <button class="btn" id="loginBtn" style="width:100%">登录</button>
+    <p class="hint" style="margin-top:14px">Token 只存在这台设备的浏览器里，不会上传到任何服务器；换电脑需要重新输入。</p>
+  </div>
+</div>
+
+<div id="appView" style="display:none">
+  <div class="top">
+    <h1>设备档案管理</h1>
+    <span class="who" id="who"></span>
+    <button class="btn ghost" id="viewBtn">预览页面</button>
+    <button class="btn" id="saveBtn">保存并发布</button>
+    <button class="btn ghost" id="logoutBtn">退出</button>
+  </div>
+  <div class="wrap">
+    <div class="side" id="list"></div>
+    <div class="main" id="form"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="render.js"></script>
+<script>
+var REPO = "tangyu720/zlzdh", BRANCH = "gh-pages", API = "https://api.github.com/repos/" + REPO;
+var state = { token: "", cfg: null, tpl: "", idx: 0, shaCfg: null };
+var $ = function (id) { return document.getElementById(id); };
+function toast(msg, err) {
+  var t = $("toast"); t.textContent = msg; t.className = "toast on" + (err ? " err" : "");
+  clearTimeout(t._h); t._h = setTimeout(function () { t.className = "toast"; }, 2200);
+}
+function b64(str) {
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function gh(method, url, body) {
+  return fetch(url, {
+    method: method,
+    headers: { Authorization: "Bearer " + state.token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (r) {
+    if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + " " + t.slice(0, 160)); });
+    return r.status === 204 ? null : r.json();
+  });
+}
+function utf8(bin) {
+  var b = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(b);
+}
+function getFile(path) {
+  return gh("GET", API + "/contents/" + path + "?ref=" + BRANCH).then(function (j) {
+    return { text: utf8(atob(j.content.replace(/\n/g, ""))), sha: j.sha };
+  });
+}
+function putFile(path, text, message, sha) {
+  var body = { message: message, content: b64(text), branch: BRANCH };
+  if (sha) body.sha = sha;
+  return gh("PUT", API + "/contents/" + path, body);
+}
+
+/* ---------- 登录 ---------- */
+$("loginBtn").onclick = function () {
+  var tok = $("tok").value.trim(), pwd = $("pwd").value.trim();
+  if (!tok) return toast("请填 Token", 1);
+  if (!pwd) return toast("请设置管理密码", 1);
+  this.disabled = true; this.textContent = "验证中…";
+  var self = this;
+  gh("GET", API).then(function (repo) {
+    if (!repo.permissions || !repo.permissions.push) throw new Error("该 Token 没有此仓库的写入权限");
+    return Promise.all([getFile("devices.json"), getFile("template.html")]);
+  }).then(function (res) {
+    state.token = tok; state.cfg = JSON.parse(res[0].text); state.shaCfg = res[0].sha; state.tpl = res[1].text;
+    localStorage.setItem("dsh_tok", tok); localStorage.setItem("dsh_pwd", pwd);
+    $("loginView").style.display = "none"; $("appView").style.display = "block";
+    renderList(); select(0);
+  }).catch(function (e) {
+    toast("登录失败：" + e.message, 1);
+  }).finally(function () { self.disabled = false; self.textContent = "登录"; });
+};
+(function autologin() {
+  var t = localStorage.getItem("dsh_tok"), p = localStorage.getItem("dsh_pwd");
+  if (t && p) { $("tok").value = t; $("pwd").value = p; $("loginBtn").click(); }
+})();
+$("logoutBtn").onclick = function () {
+  localStorage.removeItem("dsh_tok"); localStorage.removeItem("dsh_pwd"); location.reload();
+};
+$("viewBtn").onclick = function () {
+  var d = state.cfg.devices[state.idx];
+  window.open("d/" + d.code + "/", "_blank");
+};
+
+/* ---------- 列表 ---------- */
+function renderList() {
+  $("list").innerHTML = state.cfg.devices.map(function (d, i) {
+    var m = state.cfg.models[d.model];
+    return '<a href="#" data-i="' + i + '">' + m.name + "<small>" + d.code + " · " + (m.stage || "") + "</small></a>";
+  }).join("");
+  Array.prototype.forEach.call($("list").children, function (a) {
+    a.onclick = function (e) { e.preventDefault(); select(+a.dataset.i); };
+  });
+}
+function select(i) {
+  state.idx = i;
+  Array.prototype.forEach.call($("list").children, function (a) { a.classList.toggle("on", +a.dataset.i === i); });
+  renderForm();
+}
+
+/* ---------- 表单 ---------- */
+function lines(arr, sep) { return arr.map(function (r) { return r.join(sep); }).join("\n"); }
+function parseLines(text, sep, n) {
+  return text.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+    var p = l.split(sep).map(function (x) { return x.trim(); });
+    while (p.length < n) p.push("");
+    return p.slice(0, n);
+  });
+}
+function renderForm() {
+  var dev = state.cfg.devices[state.idx], m = state.cfg.models[dev.model];
+  var vids = (m.videos || []).map(function (v, i) {
+    return '<div class="item" data-v="' + i + '"><div class="line"><input class="vt" value="' + DeviceRender.esc(v.t) + '" placeholder="视频标题">' +
+      '<select class="vk"><option value="file"' + (v.k !== "embed" ? " selected" : "") + '>本地文件</option>' +
+      '<option value="embed"' + (v.k === "embed" ? " selected" : "") + '>外链(iframe)</option></select></div>' +
+      '<div class="line"><input class="vs" value="' + DeviceRender.esc(v.s) + '" placeholder="videos/xx.mp4 或 https://..."></div>' +
+      '<div class="tools"><button class="btn sm ghost up" type="button">上传视频</button>' +
+      '<input type="file" accept="video/*" hidden><button class="del" type="button">删除</button></div></div>';
+  }).join("");
+  var docs = (m.docs || []).map(function (d, i) {
+    return '<div class="item" data-d="' + i + '"><div class="line"><input class="dt" value="' + DeviceRender.esc(d.t) + '" placeholder="文件标题，如 SOP-涂布机换型作业指导书">' +
+      '<input class="dk" value="' + DeviceRender.esc(d.k || "PDF") + '" placeholder="PDF" style="max-width:90px"></div>' +
+      '<div class="line"><input class="ds" value="' + DeviceRender.esc(d.s) + '" placeholder="docs/xx.pdf 或 https://..."></div>' +
+      '<div class="line"><input class="dn" value="' + DeviceRender.esc(d.n || "") + '" placeholder="说明，如 版本 V2.1 / 2026-11 生效"></div>' +
+      '<div class="tools"><button class="btn sm ghost up" type="button">上传文件</button>' +
+      '<input type="file" hidden><button class="del" type="button">删除</button></div></div>';
+  }).join("");
+
+  $("form").innerHTML =
+  '<div class="card"><h2><span class="n">01</span>基本信息</h2>' +
+    '<div class="row"><div class="fld"><label>设备名称</label><input id="f_name" value="' + DeviceRender.esc(m.name) + '"></div>' +
+    '<div class="fld"><label>工序</label><input id="f_stage" value="' + DeviceRender.esc(m.stage || "") + '"></div></div>' +
+    '<div class="fld"><label>一句话定位</label><input id="f_tag" value="' + DeviceRender.esc(m.tagline) + '"></div>' +
+    '<div class="fld"><label>产品介绍</label><textarea id="f_intro">' + DeviceRender.esc(m.intro) + '</textarea></div>' +
+    '<div class="fld"><label>亮点（逗号分隔）</label><input id="f_hl" value="' + DeviceRender.esc(m.highlights.join("，")) + '"></div>' +
+    '<div class="row"><div class="fld"><label>序列号</label><input id="f_sn" value="' + DeviceRender.esc(dev.serial) + '"></div>' +
+    '<div class="fld"><label>安装位置</label><input id="f_loc" value="' + DeviceRender.esc(dev.location) + '"></div></div>' +
+    '<div class="row"><div class="fld"><label>出厂日期</label><input id="f_mfg" value="' + dev.mfg + '" placeholder="2025-01-01"></div>' +
+    '<div class="fld"><label>保修月数</label><input id="f_war" value="' + dev.warrantyMonths + '"></div></div>' +
+  '</div>' +
+
+  '<div class="card"><h2><span class="n">02</span>参数与工艺设定</h2>' +
+    '<textarea class="code" id="f_specs" rows="10">' + DeviceRender.esc(lines(m.specs, " | ")) + '</textarea>' +
+    '<p class="hint">每行一条，用 <code>|</code> 分隔：<code>项目 | 设定值/范围</code></p></div>' +
+
+  '<div class="card"><h2><span class="n">03</span>操作指南</h2>' +
+    '<textarea class="code" id="f_guide" rows="10">' + DeviceRender.esc(m.guide.map(function (g) { return g.title + " :: " + g.steps.join(" | "); }).join("\n")) + '</textarea>' +
+    '<p class="hint">每行一组：<code>组名 :: 步骤1 | 步骤2 | 步骤3</code></p></div>' +
+
+  '<div class="card"><h2><span class="n">03+</span>操作视频</h2><div id="vlist">' + vids + '</div>' +
+    '<button class="btn sm ghost" id="addV" type="button">+ 添加视频</button>' +
+    '<p class="hint">本地视频建议 ≤15MB（720p 约 30 秒）；更长请传 B 站/腾讯视频后选“外链”填播放地址。</p></div>' +
+
+  '<div class="card"><h2><span class="n">04</span>安全提示</h2>' +
+    '<textarea class="code" id="f_safe" rows="5">' + DeviceRender.esc((m.safety || []).join("\n")) + '</textarea>' +
+    '<p class="hint">每行一条</p></div>' +
+
+  '<div class="card"><h2><span class="n">05</span>维护保养</h2>' +
+    '<textarea class="code" id="f_maint" rows="8">' + DeviceRender.esc(lines(m.maintenance, " | ")) + '</textarea>' +
+    '<p class="hint">每行一条：<code>项目 | 周期 | 做法</code>（周期写“每班”的会进入点检清单）</p></div>' +
+
+  '<div class="card"><h2><span class="n">06</span>故障自查</h2>' +
+    '<textarea class="code" id="f_fault" rows="10">' + DeviceRender.esc(m.faults.map(function (f) { return [f.q, f.cause, f.fix].join(" | "); }).join("\n")) + '</textarea>' +
+    '<p class="hint">每行一条：<code>现象 | 可能原因 | 处理方法</code></p></div>' +
+
+  '<div class="card"><h2><span class="n">07</span>耗材与备件</h2>' +
+    '<textarea class="code" id="f_parts" rows="6">' + DeviceRender.esc(lines(m.parts, " | ")) + '</textarea>' +
+    '<p class="hint">每行一条：<code>名称 | 型号 | 备注</code></p></div>' +
+
+  '<div class="card"><h2><span class="n">08</span>SOP 与作业文件</h2><div id="dlist">' + docs + '</div>' +
+    '<button class="btn sm ghost" id="addD" type="button">+ 添加文件</button>' +
+    '<p class="hint">可上传 PDF/图片（≤8MB），或填企业网盘/共享目录链接。</p></div>' +
+
+  '<div class="card"><h2><span class="n">09</span>深度资料（序列号解锁）</h2>' +
+    '<div class="fld"><label>说明文字</label><input id="f_ldesc" value="' + DeviceRender.esc(m.locked.desc) + '"></div>' +
+    '<textarea class="code" id="f_ldocs" rows="4">' + DeviceRender.esc(lines(m.locked.items, " | ")) + '</textarea>' +
+    '<p class="hint">每行一条：<code>文件标题 | 说明</code></p></div>' +
+
+  '<div class="card"><button class="btn" id="saveBtn2">保存并发布</button>' +
+    '<span class="hint" style="display:inline-block;margin-left:10px">保存后约 10 秒内全网生效</span></div>';
+
+  bindUpload();
+  $("addV").onclick = function () { m.videos = m.videos || []; m.videos.push({ t: "", s: "", k: "file" }); renderForm(); };
+  $("addD").onclick = function () { m.docs = m.docs || []; m.docs.push({ t: "", s: "", k: "PDF", n: "" }); renderForm(); };
+  $("saveBtn2").onclick = save;
+  Array.prototype.forEach.call(document.querySelectorAll("#vlist .del"), function (b) {
+    b.onclick = function () { var i = +b.closest(".item").dataset.v; m.videos.splice(i, 1); renderForm(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#dlist .del"), function (b) {
+    b.onclick = function () { var i = +b.closest(".item").dataset.d; m.docs.splice(i, 1); renderForm(); };
+  });
+}
+function bindUpload() {
+  function upload(file, done) {
+    if (file.size > 15 * 1024 * 1024) return toast("文件超过 15MB，请压缩或改用外链", 1);
+    var fr = new FileReader();
+    fr.onload = function () {
+      var data = String(fr.result).split(",")[1];
+      var name = Date.now().toString(36) + "_" + file.name.replace(/[^\w.\-]/g, "_");
+      gh("PUT", API + "/contents/uploads/" + name, { message: "上传 " + name, content: data, branch: BRANCH })
+        .then(function () { done("uploads/" + name); toast("上传成功"); })
+        .catch(function (e) { toast("上传失败：" + e.message, 1); });
+    };
+    fr.readAsDataURL(file);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#vlist .item"), function (it) {
+    var inp = it.querySelector('input[type=file]');
+    it.querySelector(".up").onclick = function () { inp.click(); };
+    inp.onchange = function () {
+      if (!inp.files[0]) return;
+      upload(inp.files[0], function (p) { it.querySelector(".vs").value = "../../" + p; });
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#dlist .item"), function (it) {
+    var inp = it.querySelector('input[type=file]');
+    it.querySelector(".up").onclick = function () { inp.click(); };
+    inp.onchange = function () {
+      if (!inp.files[0]) return;
+      upload(inp.files[0], function (p) { it.querySelector(".ds").value = "../../" + p; });
+    };
+  });
+}
+
+/* ---------- 保存 ---------- */
+function collect() {
+  var dev = state.cfg.devices[state.idx], m = state.cfg.models[dev.model];
+  m.name = $("f_name").value.trim();
+  m.stage = $("f_stage").value.trim();
+  m.tagline = $("f_tag").value.trim();
+  m.intro = $("f_intro").value.trim();
+  m.highlights = $("f_hl").value.split(/[，,]/).map(function (s) { return s.trim(); }).filter(Boolean);
+  dev.serial = $("f_sn").value.trim();
+  dev.location = $("f_loc").value.trim();
+  dev.mfg = $("f_mfg").value.trim();
+  dev.warrantyMonths = parseInt($("f_war").value, 10) || 12;
+  m.specs = parseLines($("f_specs").value, "|", 2);
+  m.guide = parseLines($("f_guide").value, "::", 2).map(function (p) {
+    return { title: p[0], steps: p[1].split("|").map(function (s) { return s.trim(); }).filter(Boolean) };
+  });
+  m.safety = $("f_safe").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+  m.maintenance = parseLines($("f_maint").value, "|", 3);
+  m.faults = parseLines($("f_fault").value, "|", 3).map(function (p) { return { q: p[0], cause: p[1], fix: p[2] }; });
+  m.parts = parseLines($("f_parts").value, "|", 3);
+  m.videos = Array.prototype.map.call(document.querySelectorAll("#vlist .item"), function (it) {
+    return { t: it.querySelector(".vt").value.trim(), s: it.querySelector(".vs").value.trim(), k: it.querySelector(".vk").value };
+  }).filter(function (v) { return v.s; });
+  m.docs = Array.prototype.map.call(document.querySelectorAll("#dlist .item"), function (it) {
+    return { t: it.querySelector(".dt").value.trim() || "作业文件", s: it.querySelector(".ds").value.trim(),
+             k: it.querySelector(".dk").value.trim() || "PDF", n: it.querySelector(".dn").value.trim() };
+  }).filter(function (d) { return d.s; });
+  m.locked.desc = $("f_ldesc").value.trim();
+  m.locked.items = parseLines($("f_ldocs").value, "|", 2);
+  m.videos = m.videos || [];
+  m.docs = m.docs || [];
+}
+function save() {
+  try { collect(); } catch (e) { return toast("保存失败：" + e.message, 1); }
+  var dev = state.cfg.devices[state.idx], m = state.cfg.models[dev.model];
+  var html;
+  try {
+    html = DeviceRender.render({ template: state.tpl, dev: dev, model: m, site: state.cfg.site, models: state.cfg.models });
+  } catch (e) { return toast("渲染失败：" + e.message, 1); }
+  $("saveBtn").disabled = true;
+  var json = JSON.stringify(state.cfg, null, 2) + "\n";
+  putFile("devices.json", json, "编辑 " + m.name + "（" + dev.code + "）", state.shaCfg)
+    .then(function (r) { state.shaCfg = r.content.sha; return getFile("d/" + dev.code + "/index.html"); })
+    .then(function (f) { return putFile("d/" + dev.code + "/index.html", html, "更新页面 " + dev.code, f.sha); })
+    .then(function () { toast("已发布，10 秒后刷新页面可见"); })
+    .catch(function (e) { toast("发布失败：" + e.message, 1); })
+    .finally(function () { $("saveBtn").disabled = false; });
+}
+$("saveBtn").onclick = save;
+</script>
+</body>
+</html>

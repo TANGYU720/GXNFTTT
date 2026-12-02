@@ -133,6 +133,24 @@ ol.steps li::before{content:"";position:absolute;left:3px;top:9px;width:5px;heig
 .fx-row p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
 .fx-call{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:9px;background:#FFF1E9;
   color:#C2410C;font-size:12.5px;font-weight:800;text-decoration:none}
+/* video */
+.vids{display:flex;gap:9px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 2px;scrollbar-width:none}
+.vids::-webkit-scrollbar{display:none}
+.vid{flex:0 0 210px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0B1220}
+.vid video,.vid iframe{width:100%;height:118px;object-fit:cover;display:block;border:0;background:#000}
+.vid .vt{padding:8px 10px;font-size:11.5px;font-weight:700;color:#fff;background:#122a4e;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* docs */
+.doci{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line2);text-decoration:none;color:inherit}
+.doci:last-child{border-bottom:0;padding-bottom:0}
+.doci:first-child{padding-top:0}
+.doci .ic{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:var(--brand-soft);
+  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--brand)}
+.doci .tx{min-width:0;flex:1}
+.doci .t1{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doci .t2{font-size:11px;color:var(--muted);margin-top:1px}
+.doci .go{font-size:11px;font-weight:800;color:var(--brand);border:1px solid var(--brand-line);
+  background:#F5F9FF;padding:4px 10px;border-radius:99px;white-space:nowrap}
 /* parts */
 .part{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)}
 .part:last-child{border-bottom:0;padding-bottom:0}
@@ -293,8 +311,13 @@ footer code{font-family:ui-monospace,Consolas,monospace;color:#5B6A82;background
     <div class="card"><div class="part"><span class="n">过滤网</span><span class="c">按机型配套</span><span class="r">常备 2 套</span></div><div class="part"><span class="n">模头垫片</span><span class="c">按涂布宽度</span><span class="r">易损件</span></div><div class="part"><span class="n">供料软管</span><span class="c">耐水型</span><span class="r">定期更换</span></div></div>
   </section>
 
+  <section id="s7b">
+    <div class="sh"><span>08</span><h2>SOP 与作业文件</h2></div>
+    <div class="card"><p style="font-size:13px;color:var(--muted)">暂无上传的作业文件</p></div>
+  </section>
+
   <section id="s8">
-    <div class="sh"><span>08</span><h2>深度资料</h2></div>
+    <div class="sh"><span>09</span><h2>深度资料</h2></div>
     <div class="card">
       <p style="font-size:13px;color:var(--muted)">烘箱温控曲线、电气原理图与点检表模板仅对维保人员开放。</p>
       <div class="lock-in">
@@ -307,7 +330,7 @@ footer code{font-family:ui-monospace,Consolas,monospace;color:#5B6A82;background
   </section>
 
   <section id="s9">
-    <div class="sh"><span>09</span><h2>售后服务</h2></div>
+    <div class="sh"><span>10</span><h2>售后服务</h2></div>
     <div class="svc">
       <a class="primary" href="tel:17777396548">电话报修<small>17777396548</small></a>
       <a href="#">设备科微信<small>宁福设备科</small></a>
@@ -352,7 +375,7 @@ footer code{font-family:ui-monospace,Consolas,monospace;color:#5B6A82;background
 <script>
 (function(){
   var CODE = "FT4N8Q";
-  var CHECK = [["清洁辊面与供料管路", "停机即清洗，防止浆料干结"], ["急停与安全门", "急停按钮按下可停机，安全门/光栅有效"], ["防护与标识", "防护罩齐全，警示标识清晰无破损"], ["线缆与接地", "电源线无破损，接地可靠，无临时接线"], ["现场环境", "设备周边通道畅通，无积液、无杂物堆放"]];
+  var CHECK = [["清洁辊面与供料管路","停机即清洗，防止浆料干结"],["急停与安全门","急停按钮按下可停机，安全门/光栅有效"],["防护与标识","防护罩齐全，警示标识清晰无破损"],["线缆与接地","电源线无破损，接地可靠，无临时接线"],["现场环境","设备周边通道畅通，无积液、无杂物堆放"]];
   var TEL = "17777396548";
 
   /* ---- 滚动出现迷你栏 ---- */
